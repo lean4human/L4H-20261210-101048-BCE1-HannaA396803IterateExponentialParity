@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-101048-BCE1-HannaA396803IterateExponentialParity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $a(n)$ be the terms of OEIS A396803. Their exponential generating function $A(x)$ satisfies\n$$\nA(x)=\\sum_{n\\ge 1}a(n)\\frac{x^n}{n!}\n    =x\\,\\exp\\!\\left(A(A(A(x)))\\right).\n$$\n\nHanna conjectured that every integer $n\\ge 1$ satisfies\n$$\na(n)\\text{ is odd}\\quad\\Longleftrightarrow\\quad n\\text{ is odd}.\n$$",
+          "title": "Hanna’s parity conjecture for OEIS A396803",
+          "value": "The conjecture determines the parity of every term of A396803 from its index."
+        },
+        "zh": {
+          "statement": "设 $a(n)$ 是 OEIS A396803 的数列项，其指数生成函数 $A(x)$ 满足\n$$\nA(x)=\\sum_{n\\ge 1}a(n)\\frac{x^n}{n!}\n    =x\\,\\exp\\!\\left(A(A(A(x)))\\right).\n$$\n\nHanna 猜想，对每个整数 $n\\ge 1$，都有\n$$\na(n)\\text{ 为奇数}\\quad\\Longleftrightarrow\\quad n\\text{ 为奇数}.\n$$",
+          "title": "Hanna 的 OEIS A396803 奇偶性猜想",
+          "value": "该猜想由下标确定 A396803 数列每一项的奇偶性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A396803, first COMMENTS item, “Conjecture: a(n) is odd iff n is odd for n >= 1.” FORMULA, introductory sentence and (1.b), defines the exponential generating function and the third compositional iterate. OFFSET starts at 1.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna posed the parity conjecture in OEIS A396803. TrureTuring proves the complete positive-index equivalence in IterateExponentialParity.parity_iterate_three at commit 1161e97e2525bf5f234321685d4420c8c52f30a4. A_equation and fixed_unique identify the source series with AK 3, whose exponential coefficients are aK 3.",
+        "revision": "8b4bd96fec3297bfcb2ae0381030146a66fe08bc",
+        "sha256": "d7aeddcc2cfcbea5fc92c728a5dcee8e98a72e3465bdd85fde02f686d86ac896"
+      },
+      "state": "preparing",
+      "target_digest": "c26ce59754b385327a6f415a9050ec8d7f6195aa98b807dcc186cc02713388e5"
+    }
+  }
 }
