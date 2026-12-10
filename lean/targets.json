@@ -24,6 +24,30 @@
           "value": "该猜想由下标确定 A396803 数列每一项的奇偶性。"
         }
       },
+      "review": {
+        "boundary_cases": "OFFSET begins at 1, and the example starts with a(1) = 1. Degree zero is fixed for the series by A(0) = 0. The target leaves a(0) unrestricted and states parity only at positive indices.",
+        "correspondence": {
+          "conclusion": "For each positive natural index n, the matched sequence term is odd if and only if n is odd. Positive integer indices in the source and positive natural indices in Lean describe the same range.",
+          "correspondence": "The fixed upstream series AK 3 exists and is unique among normalized solutions by A_equation and fixed_unique. Its exponential coefficients are the natural numbers aK 3, so quantifying over representations preserves the source sequence and its parity assertion.",
+          "definitions": "The exponential generating function is a formal series over the rationals. The expression A(A(A(x))) denotes three compositions. The exponential coefficient is the ordinary coefficient multiplied by n factorial.",
+          "hypotheses": "Lean takes a rational power series with zero constant coefficient satisfying the displayed fixed-point equation and a natural-valued sequence whose rational casts match the exponential coefficients at every positive index.",
+          "reviewer": "site-review-WGxBPIXuWPrDymOPIEh_bNKQTkdnTk4XNP3-Tu17IiQ",
+          "scope": "The target covers the entire first COMMENTS item for A396803 at iterate count three. The three-term residue cycle in the second COMMENTS item is an independent conjecture.",
+          "source_statement": "The first COMMENTS item of OEIS A396803 conjectures that a(n) is odd iff n is odd for n >= 1. OFFSET, the FORMULA introduction and FORMULA (1.b) fix the index and series."
+        },
+        "dependencies": "Target.lean imports Mathlib for rational formal series, substitution, formal exp, factorials and Odd. The fixed TrureTuring declarations supply existence, uniqueness and the cited proof of parity.",
+        "domains": "The series lies in PowerSeries ℚ. The sequence is natural-valued, consistent with the nonn keyword, and all indices relevant to the conjecture are positive.",
+        "evidence": {
+          "audit_sha256": "f9c2c482e0e10dcca63daef5827af64b1eb04d54f741096b7d602bd532007c3e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5a31cfc9218c46069860705024b88078bb2d3c8f1e3a459ae824f2ab2e5382e4"
+        },
+        "nonvacuity": "A_equation at iterate count three supplies a zero-constant solution AK 3. By construction and eCoeff_encode, the natural sequence aK 3 supplies its exponential coefficients.",
+        "preparer": "site-publication-8b4bd96fec3297bfcb2ae0381030146a66fe08bc",
+        "reviewer": "site-review-WGxBPIXuWPrDymOPIEh_bNKQTkdnTk4XNP3-Tu17IiQ",
+        "source_sha256": "d7aeddcc2cfcbea5fc92c728a5dcee8e98a72e3465bdd85fde02f686d86ac896",
+        "target_digest": "c26ce59754b385327a6f415a9050ec8d7f6195aa98b807dcc186cc02713388e5"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "8b4bd96fec3297bfcb2ae0381030146a66fe08bc",
         "sha256": "d7aeddcc2cfcbea5fc92c728a5dcee8e98a72e3465bdd85fde02f686d86ac896"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c26ce59754b385327a6f415a9050ec8d7f6195aa98b807dcc186cc02713388e5"
     }
   }
