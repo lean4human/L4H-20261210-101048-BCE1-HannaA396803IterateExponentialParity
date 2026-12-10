@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The equation is in $\\mathbb{Q}[[x]]$, with $A(0)=0$ and the formal exponential.",
+      "id": "series-domain",
+      "lean_fragment": "∀ (A : PowerSeries ℚ) (a : ℕ → ℕ),\n    PowerSeries.constantCoeff A = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $a(n)$ be the terms of OEIS A396803. Their exponential generating function $A(x)$ satisfies\n$$\nA(x)=\\sum_{n\\ge 1}a(n)\\frac{x^n}{n!}\n    =x\\,\\exp\\!\\left(A(A(A(x)))\\right).\n$$",
+      "id": "third-iterate-equation",
+      "lean_fragment": "A = PowerSeries.X *\n      (PowerSeries.exp ℚ).subst (A.subst (A.subst (A.subst PowerSeries.X)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lean target represents each $a(n)$ by a natural number whose rational cast equals $n!\\,[x^n]A(x)$ for $n\\ge 1$.",
+      "id": "exponential-coefficients",
+      "lean_fragment": "(∀ n : ℕ, 1 ≤ n → (a n : ℚ) = (n.factorial : ℚ) * PowerSeries.coeff n A)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Hanna conjectured that every integer $n\\ge 1$ satisfies\n$$\na(n)\\text{ is odd}\\quad\\Longleftrightarrow\\quad n\\text{ is odd}.\n$$",
+      "id": "parity-equivalence",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n → (Odd (a n) ↔ Odd n)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8b4bd96fec3297bfcb2ae0381030146a66fe08bc",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target makes the normalized rational-series equation and the factorial-scaled natural coefficients explicit, then states both implications of the parity conjecture.",
+      "credit": "Paul D. Hanna posed the parity conjecture in OEIS A396803. The TrureTuring declaration parity_iterate_three at revision 1161e97e2525bf5f234321685d4420c8c52f30a4 proves the corresponding equivalence.",
+      "motivation": "Hanna asks for the parity of every positive-index term of an integer sequence defined by a self-referential exponential generating function.",
+      "statement": "Let $a(n)$ be the terms of OEIS A396803. Their exponential generating function $A(x)$ satisfies\n$$\nA(x)=\\sum_{n\\ge 1}a(n)\\frac{x^n}{n!}\n    =x\\,\\exp\\!\\left(A(A(A(x)))\\right).\n$$\n\nHanna conjectured that every integer $n\\ge 1$ satisfies\n$$\na(n)\\text{ is odd}\\quad\\Longleftrightarrow\\quad n\\text{ is odd}.\n$$",
+      "title": "Hanna’s parity conjecture for OEIS A396803"
+    },
+    "zh": {
+      "contribution": "Lean 明确写出有理形式幂级数的常数项、三重复合方程和阶乘归一化的自然数系数条件，并保留奇偶性等价的两个方向。",
+      "credit": "Paul D. Hanna 在 OEIS A396803 提出奇偶性猜想。TrureTuring 在固定提交 1161e97e2525bf5f234321685d4420c8c52f30a4 的 parity_iterate_three 给出证明。",
+      "motivation": "Hanna 的猜想询问由自指形式指数生成函数定义的整数数列，其每个正下标项的奇偶性是否与下标一致。",
+      "statement": "设 $a(n)$ 是 OEIS A396803 的数列项，其指数生成函数 $A(x)$ 满足\n$$\nA(x)=\\sum_{n\\ge 1}a(n)\\frac{x^n}{n!}\n    =x\\,\\exp\\!\\left(A(A(A(x)))\\right).\n$$\n\nHanna 猜想，对每个整数 $n\\ge 1$，都有\n$$\na(n)\\text{ 为奇数}\\quad\\Longleftrightarrow\\quad n\\text{ 为奇数}.\n$$",
+      "title": "Hanna 的 OEIS A396803 奇偶性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-101048-BCE1-HannaA396803IterateExponentialParity",
+  "review_scope": {
+    "boundary_cases": "OFFSET begins at 1, and the example starts with a(1) = 1. Degree zero is fixed for the series by A(0) = 0. The target leaves a(0) unrestricted and states parity only at positive indices.",
+    "correspondence": {
+      "conclusion": "For each positive natural index n, the matched sequence term is odd if and only if n is odd. Positive integer indices in the source and positive natural indices in Lean describe the same range.",
+      "correspondence": "The fixed upstream series AK 3 exists and is unique among normalized solutions by A_equation and fixed_unique. Its exponential coefficients are the natural numbers aK 3, so quantifying over representations preserves the source sequence and its parity assertion.",
+      "definitions": "The exponential generating function is a formal series over the rationals. The expression A(A(A(x))) denotes three compositions. The exponential coefficient is the ordinary coefficient multiplied by n factorial.",
+      "hypotheses": "Lean takes a rational power series with zero constant coefficient satisfying the displayed fixed-point equation and a natural-valued sequence whose rational casts match the exponential coefficients at every positive index.",
+      "reviewer": "site-review-WGxBPIXuWPrDymOPIEh_bNKQTkdnTk4XNP3-Tu17IiQ",
+      "scope": "The target covers the entire first COMMENTS item for A396803 at iterate count three. The three-term residue cycle in the second COMMENTS item is an independent conjecture.",
+      "source_statement": "The first COMMENTS item of OEIS A396803 conjectures that a(n) is odd iff n is odd for n >= 1. OFFSET, the FORMULA introduction and FORMULA (1.b) fix the index and series."
+    },
+    "dependencies": "Target.lean imports Mathlib for rational formal series, substitution, formal exp, factorials and Odd. The fixed TrureTuring declarations supply existence, uniqueness and the cited proof of parity.",
+    "domains": "The series lies in PowerSeries ℚ. The sequence is natural-valued, consistent with the nonn keyword, and all indices relevant to the conjecture are positive.",
+    "nonvacuity": "A_equation at iterate count three supplies a zero-constant solution AK 3. By construction and eCoeff_encode, the natural sequence aK 3 supplies its exponential coefficients.",
+    "preparer": "site-publication-8b4bd96fec3297bfcb2ae0381030146a66fe08bc",
+    "reviewer": "site-review-WGxBPIXuWPrDymOPIEh_bNKQTkdnTk4XNP3-Tu17IiQ",
+    "source_sha256": "d7aeddcc2cfcbea5fc92c728a5dcee8e98a72e3465bdd85fde02f686d86ac896",
+    "target_digest": "c26ce59754b385327a6f415a9050ec8d7f6195aa98b807dcc186cc02713388e5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A396803, first COMMENTS item, “Conjecture: a(n) is odd iff n is odd for n >= 1.” FORMULA, introductory sentence and (1.b), defines the exponential generating function and the third compositional iterate. OFFSET starts at 1.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna posed the parity conjecture in OEIS A396803. TrureTuring proves the complete positive-index equivalence in IterateExponentialParity.parity_iterate_three at commit 1161e97e2525bf5f234321685d4420c8c52f30a4. A_equation and fixed_unique identify the source series with AK 3, whose exponential coefficients are aK 3.",
+    "revision": "8b4bd96fec3297bfcb2ae0381030146a66fe08bc",
+    "sha256": "d7aeddcc2cfcbea5fc92c728a5dcee8e98a72e3465bdd85fde02f686d86ac896"
+  },
+  "source_digest": "d7aeddcc2cfcbea5fc92c728a5dcee8e98a72e3465bdd85fde02f686d86ac896",
+  "sources": {
+    "README.md": {
+      "sha256": "d7aeddcc2cfcbea5fc92c728a5dcee8e98a72e3465bdd85fde02f686d86ac896"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (A : PowerSeries ℚ) (a : ℕ → ℕ),\n    PowerSeries.constantCoeff A = 0 →\n    A = PowerSeries.X *\n      (PowerSeries.exp ℚ).subst (A.subst (A.subst (A.subst PowerSeries.X))) →\n    (∀ n : ℕ, 1 ≤ n → (a n : ℚ) = (n.factorial : ℚ) * PowerSeries.coeff n A) →\n    ∀ n : ℕ, 1 ≤ n → (Odd (a n) ↔ Odd n)\n",
+    "state": "preparing",
+    "target_digest": "c26ce59754b385327a6f415a9050ec8d7f6195aa98b807dcc186cc02713388e5"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The missing degree-zero term fixes A(0) to zero. The claims about a(n) begin at n = 1.",
+      "clause": "series-domain",
+      "conclusion": "The Lean premise constantCoeff A = 0 records the normalization supplied by the source generating function.",
+      "definitions": "PowerSeries ℚ represents the ring of rational formal power series. The value at zero is the constant coefficient.",
+      "dependencies": "The Mathlib constant coefficient is the coefficient of degree zero. The frozen normalized-solution witness is given by TrureTuring.",
+      "hypotheses": "The exponential generating function starts at degree one in the FORMULA introduction, so its degree-zero coefficient vanishes.",
+      "nonvacuity": "A_equation 3 supplies AK 3 with constant coefficient zero and the required functional equation.",
+      "quantifiers": "The goal quantifies over a rational formal series A and a function from natural indices to natural coefficients.",
+      "scope_and_credit": "The normalization belongs to the definition of Hanna’s A396803 series, and the explicit witness is from the fixed upstream development.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The right side has zero constant coefficient and linear coefficient one, matching the first term of the OEIS example.",
+      "clause": "third-iterate-equation",
+      "conclusion": "The Lean equality matches FORMULA (1.b), with one factor X multiplying the formal exponential of the third compositional iterate.",
+      "definitions": "The FORMULA introduction defines the iterate convention. Three nested substitutions starting from X give the third compositional iterate.",
+      "dependencies": "PowerSeries.X, subst and PowerSeries.exp implement the formal identity. The upstream A_equation and fixed_unique are specialized to count three.",
+      "hypotheses": "The premise A(0) = 0 supplies the formal composition condition for the nested substitutions and the exponential.",
+      "nonvacuity": "The fixed upstream A_equation 3 provides a series satisfying the full formal equality, and fixed_unique 3 identifies every normalized solution with it.",
+      "quantifiers": "The equality concerns the whole formal series, so every degree is included in the defining equation.",
+      "scope_and_credit": "Hanna’s FORMULA (1.b) selects count three for A396803. The formalization cites the count-three instance of the TrureTuring fixed-point results.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the scale is 1! = 1 and the source gives a(1) = 1. The target does not require a value of a(0).",
+      "clause": "exponential-coefficients",
+      "conclusion": "The frozen Lean coefficient equation identifies a(n) with the factorial-scaled coefficient in the source exponential generating function.",
+      "definitions": "The coefficient of x to the n in the displayed series is a(n) divided by n factorial, so a(n) is obtained by multiplying by n factorial.",
+      "dependencies": "The target uses Mathlib’s factorial and coefficient functions. The proof uses eCoeff_encode and injectivity of the natural-number cast to ℚ.",
+      "hypotheses": "The sequence is natural-valued, consistent with the OEIS nonn keyword. Casting to ℚ allows the equality with a rational formal-series coefficient.",
+      "nonvacuity": "AK 3 encodes the natural coefficients aK 3 by definition, and eCoeff_encode gives the required coefficient equality.",
+      "quantifiers": "The coefficient identification is required for every natural n with 1 ≤ n and fixes all sequence terms appearing in the conclusion.",
+      "scope_and_credit": "This clause formalizes the exponential generating function in the OEIS FORMULA introduction. The witness comes from TrureTuring’s aK and AK.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The index 1 is included and index 0 is outside the conjecture. The source begins 1, 2, 21, exhibiting the first odd and even cases.",
+      "clause": "parity-equivalence",
+      "conclusion": "The Lean biconditional says that a(n) is odd exactly when n is odd, preserving both directions of the conjecture.",
+      "definitions": "Lean Odd is applied to the natural sequence term and to its natural index, expressing the two oddness predicates in the source.",
+      "dependencies": "The registered parity_iterate_three supplies the biconditional for aK 3 at each positive index. Series uniqueness and the coefficient identification transport it to a.",
+      "hypotheses": "The fixed-point and coefficient hypotheses identify the sequence from the source. Each test of parity uses only the positive-index guard.",
+      "nonvacuity": "The witness AK 3 with coefficients aK 3 exists and satisfies the same defining equation, so the universal implication concerns the actual source sequence.",
+      "quantifiers": "Both the first COMMENTS item and the Lean conclusion quantify over every positive index. Positive integers are represented there by naturals with 1 ≤ n.",
+      "scope_and_credit": "Hanna posed the parity conjecture in COMMENTS item one. TrureTuring proved this exact endpoint. COMMENTS item two concerns the residue cycle modulo three.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5a31cfc9218c46069860705024b88078bb2d3c8f1e3a459ae824f2ab2e5382e4",
+  "repository": "lean4human/L4H-20261210-101048-BCE1-HannaA396803IterateExponentialParity",
+  "reviewer_operation": "site-review-WGxBPIXuWPrDymOPIEh_bNKQTkdnTk4XNP3-Tu17IiQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete first COMMENTS item of OEIS A396803 asks for an iff at every positive index. The OFFSET, FORMULA introduction and FORMULA (1.b) identify the normalized rational series, the threefold composition and the factorial-scaled coefficients. The four frozen clauses cover the series domain, defining equation, coefficient identification and full positive-index parity statement. The modulo-three cycle is separately stated in COMMENTS item two.",
+  "source_digest": "d7aeddcc2cfcbea5fc92c728a5dcee8e98a72e3465bdd85fde02f686d86ac896",
+  "target_id": "proposition"
+}
